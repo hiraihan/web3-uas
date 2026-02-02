@@ -1,17 +1,17 @@
-# 🚀 Web3 DApp - Ethereum Sepolia Integration
+# Web3 DApp - Ethereum Sepolia Integration
 
 Aplikasi DApp (Decentralized Application) sederhana yang mengintegrasikan blockchain Ethereum Sepolia dengan frontend React.js dan backend Node.js/Express. Aplikasi ini mendemonstrasikan koneksi wallet MetaMask, menampilkan balance ETH, transaksi, dan struktur integrasi smart contract.
 
-## 📋 Deskripsi Proyek
+## Deskripsi Proyek
 
-Proyek ini dibuat untuk tugas Pemrograman Web dengan fokus pada integrasi blockchain. Aplikasi ini memiliki:
+Aplikasi ini memiliki:
 
 - **Backend API** dengan Express yang menyediakan data transaksi dummy
 - **Frontend React** dengan Vite yang menampilkan UI modern dan responsif
 - **Integrasi MetaMask** menggunakan ethers.js v6 untuk berinteraksi dengan Ethereum
 - **Smart Contract Service** dengan placeholder untuk integrasi contract di Sepolia testnet
 
-## 🏗️ Struktur Proyek
+## Struktur Proyek
 
 ```
 pemweb3/
@@ -38,7 +38,7 @@ pemweb3/
 └── README.md                  # Dokumentasi (file ini)
 ```
 
-## 🔧 Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 ### Backend
 - **Node.js** - Runtime environment
@@ -49,9 +49,11 @@ pemweb3/
 - **React.js 18** - UI library
 - **Vite** - Build tool dan development server
 - **ethers.js v6** - Library untuk interaksi Ethereum
+- **Lucide React** - Modern & lightweight icons
+- **React Hot Toast** - Stylish notifications
 - **CSS Grid & Flexbox** - Responsive layout
 
-## 📦 Instalasi
+## Instalasi
 
 ### Prasyarat
 - Node.js (v16 atau lebih tinggi)
@@ -77,6 +79,19 @@ npm install
 cd ../frontend
 npm install
 ```
+
+### 4. Konfigurasi Environment Variables
+
+Aplikasi ini membutuhkan contract address Sepolia.
+
+1. Copy file `.env.example` menjadi `.env` di folder `frontend`:
+```bash
+cp .env.example .env
+# atau di Windows CMD:
+copy .env.example .env
+```
+
+2. Isi `VITE_CONTRACT_ADDRESS` dengan address contract yang sudah dideploy.
 
 ## 🚀 Cara Menjalankan
 
@@ -107,76 +122,65 @@ npm run dev
 2. Aplikasi akan terbuka di browser pada `http://localhost:5173`
 
 ### ⚠️ PENTING: Jalankan Keduanya
-Untuk aplikasi berfungsi penuh, **backend dan frontend harus berjalan bersamaan** di terminal yang berbeda.
+Untuk aplikasi berfungsi penuh, **backend dan frontend harus berjalan bersamaan**.
+Pastikan Anda sudah login ke MetaMask dan terhubung ke **Sepolia Network**.
 
 ## 🎯 Fitur Aplikasi
 
 ### 1. Wallet Connection (WalletConnect Component)
 - ✅ Tombol "Connect Wallet" untuk koneksi MetaMask
 - ✅ Menampilkan address wallet yang terhubung
-- ✅ Menampilkan balance ETH dalam format string (contoh: "0.5 ETH")
-- ✅ Error handling untuk kasus koneksi gagal atau user menolak
-- ✅ Menampilkan data contract (donations & votes) - placeholder
-- ✅ Tombol disconnect wallet
+- ✅ Menampilkan balance Sepolia ETH
+- ✅ Menampilkan Ringkasan Contract (Total Donations & Total Votes)
+- ✅ Auto-detect network (Warning jika bukan Sepolia)
 
-### 2. Transaction List (TransactionList Component)
-- ✅ Fetch data transaksi dari backend API
-- ✅ Menampilkan daftar transaksi dengan info lengkap:
-  - From address
-  - To address
-  - Value (dalam ETH)
-  - Timestamp
-- ✅ Tombol refresh untuk reload data
-- ✅ Error handling dengan retry button
-- ✅ Loading state dengan spinner animation
+### 2. SimpleVoting Smart Contract Features
+- ✅ **Voting System**: User dapat memberikan vote pada proposal yang ada
+- ✅ **Donation System**: User dapat mengirim donasi ETH langsung ke contract
+- ✅ **Real-time Updates**: Data donasi dan vote diambil langsung dari blockchain
+- ✅ **Transparency**: Smart Contract code terbuka dan terverifikasi
 
-### 3. Responsive Design
-- ✅ Mobile-friendly layout
-- ✅ CSS Grid untuk transaction cards
-- ✅ Flexbox untuk component layout
-- ✅ Modern dark theme dengan gradient
-- ✅ Smooth animations dan hover effects
+### 3. Donation Panel (DonationPanel Component)
+- ✅ **Quick Donation**: Pilihan nominal cepat (0.001, 0.005, 0.01, 0.05 ETH)
+- ✅ **Input Nominal**: User bebas memasukkan jumlah donasi
+- ✅ **Gas Estimation**: Estimasi biaya gas sebelum transaksi
+- ✅ **Transaction Feedback**: Loading state dan notifikasi sukses/gagal via Toast
+- ✅ **Live Counter**: Total donasi terupdate otomatis setelah transaksi
 
-### 4. Smart Contract Integration (Placeholder)
-- ✅ Contract service dengan struktur siap pakai
-- ✅ Fungsi `getDonations()` dan `getVotes()` sebagai contoh
-- ✅ Placeholder `CONTRACT_ADDRESS` dan `CONTRACT_ABI`
+### 4. UI/UX Modern
+- ✅ **Glassmorphism Design**: Tampilan modern dengan efek transparency
+- ✅ **Interactive Elements**: Hover effects, loading spinners, disabled states
+- ✅ **Responsive**: Tampilan menyesuaikan device (Mobile/Desktop)
+- ✅ **Toast Notifications**: Notifikasi informatif menggunakan `react-hot-toast`
+
 
 ## 🔌 Integrasi Smart Contract
 
-### Mengganti Placeholder dengan Contract Asli
+Smart Contract `SimpleVoting.sol` terletak di folder `contracts/`. Contract ini menangani:
+- Voting proposal
+- Penerimaan donasi (ETH)
+- Pencatatan total votes dan donasi
 
-1. **Deploy Smart Contract Anda** ke Sepolia testnet
-2. **Copy Contract Address** dari deployment
-3. **Copy Contract ABI** dari compiled contract (JSON)
+### Deploy ke Sepolia
 
-4. **Update `contractService.js`**:
+Jika Anda ingin men-deploy ulang contract:
 
-Buka file `frontend/src/services/contractService.js` dan ubah:
+1. Gunakan Remix IDE atau Hardhat/Foundry.
+2. Deploy contract `SimpleVoting.sol`.
+3. Copy **Contract Address** ke file `.env` (`VITE_CONTRACT_ADDRESS`).
+4. Jika Anda mengubah source code contract, update juga `CONTRACT_ABI` di `frontend/src/services/contractService.js` dengan ABI JSON yang baru.
 
-```javascript
-// Ganti dengan address contract Anda
-export const CONTRACT_ADDRESS = '0xYourActualContractAddress';
-
-// Ganti dengan ABI contract Anda
-export const CONTRACT_ABI = [
-  // ... paste ABI dari contract Anda di sini
-];
-```
-
-5. **Update fungsi sesuai contract Anda**:
-
-Sesuaikan fungsi `getDonations()` dan `getVotes()` dengan nama fungsi yang ada di contract Anda, atau tambahkan fungsi baru sesuai kebutuhan.
-
-### Contoh Interaksi Contract
+### Contoh Interaksi (Code Snippet)
 
 ```javascript
-// Read-only function (tidak butuh gas)
-const donations = await getDonations(provider);
+// Read-only (tanpa gas)
+const donations = await contract.getDonations();
 
-// Write function (butuh gas, pakai signer)
-const contract = await getContractWithSigner(provider);
-await contract.donate({ value: ethers.parseEther("0.1") });
+// Write (perlu gas & signer)
+const tx = await contract.donate({
+    value: ethers.parseEther("0.1")
+});
+await tx.wait(); // Tunggu konfirmasi block
 ```
 
 ## 🌐 Testing dengan MetaMask
@@ -191,7 +195,7 @@ await contract.donate({ value: ethers.parseEther("0.1") });
 4. **Connect Wallet** melalui aplikasi
 5. **Lihat Balance** Sepolia ETH Anda
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Backend API
 
@@ -216,7 +220,7 @@ Mengembalikan daftar transaksi dummy.
 }
 ```
 
-## 🎨 Customization
+## Customization
 
 ### Mengubah Tema Warna
 
@@ -249,7 +253,7 @@ const dummyTransactions = [
 ];
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### MetaMask tidak terdeteksi
 ❌ **Problem**: Error "MetaMask tidak terdeteksi"
@@ -267,13 +271,13 @@ const dummyTransactions = [
 - Check terminal backend untuk error
 - Pastikan CORS enabled di backend (`app.use(cors())`)
 
-### Contract Address Placeholder
-⚠️ **Warning**: "Using placeholder contract address"
+### Contract Address Not Configured
+⚠️ **Warning**: "Missing VITE_CONTRACT_ADDRESS"
 
 ✅ **Solution**:
-- Ini normal jika belum deploy contract
-- Data contract akan menggunakan nilai simulasi
-- Ganti `CONTRACT_ADDRESS` ketika sudah deploy contract asli
+- Pastikan Anda sudah membuat file `.env` di folder `frontend`
+- Cek apakah `VITE_CONTRACT_ADDRESS` sudah diisi dengan benar
+- Restart development server (`npm run dev`) setelah mengubah `.env`
 
 ### Wrong Network
 ❌ **Problem**: Wallet terhubung tapi data tidak muncul
@@ -282,7 +286,7 @@ const dummyTransactions = [
 - Pastikan MetaMask sudah switch ke **Sepolia testnet**
 - Bukan Ethereum Mainnet atau network lain
 
-## 📚 Dependencies
+## Dependencies
 
 ### Backend Dependencies
 ```json
@@ -301,7 +305,7 @@ const dummyTransactions = [
 }
 ```
 
-## 🎓 Pembelajaran
+## Pembelajaran
 
 Proyek ini mendemonstrasikan:
 - ✅ Setup backend API dengan Express
@@ -313,7 +317,7 @@ Proyek ini mendemonstrasikan:
 - ✅ Error handling yang user-friendly
 - ✅ Responsive design dengan CSS modern
 
-## 📝 Notes untuk Production
+## Notes untuk Production
 
 Untuk production deployment, pertimbangkan:
 
@@ -325,15 +329,14 @@ Untuk production deployment, pertimbangkan:
 6. **Gas Estimation**: Tampilkan estimasi gas sebelum transaksi
 7. **Transaction Confirmation**: Tunggu konfirmasi blockchain sebelum update UI
 
-## 🤝 Kontribusi
+## Kontribusi
 
 Ini adalah tugas akademik, namun saran dan feedback tetap diterima untuk perbaikan.
 
-## 📄 License
+## License
 
 MIT License - Free to use for educational purposes.
 
 ---
 
-**Dibuat dengan ❤️ untuk Tugas Pemrograman Web**
 **Blockchain Integration - Ethereum Sepolia Testnet**
