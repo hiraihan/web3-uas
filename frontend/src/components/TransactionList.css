@@ -1,0 +1,188 @@
+/* TransactionList.css */
+
+.transaction-list {
+    background: var(--surface-card);
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    height: 100%;
+    max-height: 800px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.transaction-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.transaction-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    overflow-y: auto;
+    padding-right: var(--spacing-xs);
+    /* Custom Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-600) transparent;
+}
+
+.transaction-grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.transaction-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.transaction-grid::-webkit-scrollbar-thumb {
+    background-color: var(--gray-600);
+    border-radius: 20px;
+}
+
+.transaction-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.transaction-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-medium);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Card Type Styling */
+.transaction-card.donation {
+    border-left: 3px solid var(--success);
+}
+
+.transaction-card.vote {
+    border-left: 3px solid var(--primary);
+}
+
+.transaction-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.transaction-type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.transaction-type.donation {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.transaction-type.vote {
+    color: var(--primary-light);
+    background: rgba(129, 140, 248, 0.1);
+}
+
+.block-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.detail-label {
+    color: var(--text-tertiary);
+    min-width: 60px;
+}
+
+.detail-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.detail-value.address {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary);
+}
+
+.arrow {
+    padding-left: 64px;
+    /* Align with value */
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    margin: -0.25rem 0;
+}
+
+.detail-value.amount {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.detail-value.date {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.view-etherscan {
+    margin-top: var(--spacing-md);
+    font-size: 0.75rem;
+    color: var(--primary-light);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all var(--transition-fast);
+}
+
+.transaction-card:hover .view-etherscan {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Skeleton Loading Adjustments */
+.transaction-list .skeleton {
+    background: rgba(255, 255, 255, 0.05);
+}

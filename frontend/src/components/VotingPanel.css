@@ -1,0 +1,221 @@
+.voting-panel {
+    background: var(--surface-card);
+    backdrop-filter: blur(var(--blur-lg)) saturate(180%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-slow);
+    height: 100%;
+}
+
+.voting-panel:hover {
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-xl);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.header-left svg {
+    color: var(--primary);
+}
+
+.panel-header h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.refresh-button-small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-tertiary);
+    transition: var(--transition-base);
+}
+
+.refresh-button-small:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.vote-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.125rem;
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--info);
+    margin-bottom: var(--spacing-md);
+}
+
+.vote-notice svg {
+    flex-shrink: 0;
+}
+
+.proposals-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.proposal-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(var(--blur-sm));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.proposal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-slow);
+}
+
+.proposal-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-medium);
+}
+
+.proposal-card:hover::before {
+    transform: scaleX(1);
+}
+
+.proposal-content {
+    margin-bottom: var(--spacing-md);
+}
+
+.proposal-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.proposal-desc {
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.proposal-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.625rem;
+}
+
+.vote-count {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    font-weight: 600;
+}
+
+.vote-percentage {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.vote-progress {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
+}
+
+.vote-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 100px;
+    transition: width var(--transition-slow);
+    box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.vote-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.vote-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--primary-glow);
+}
+
+.vote-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.vote-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--gray-700);
+    box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .voting-panel {
+        padding: var(--spacing-lg);
+    }
+
+    .proposal-desc {
+        font-size: 0.875rem;
+    }
+}

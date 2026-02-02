@@ -1,0 +1,131 @@
+/* Loading Skeleton Styles */
+.skeleton-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(var(--blur-sm));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.skeleton-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.05) 50%,
+            transparent 100%);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.skeleton-header {
+    margin-bottom: 1rem;
+}
+
+.skeleton-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.skeleton-line {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.skeleton-line-short {
+    width: 30%;
+}
+
+.skeleton-line-medium {
+    width: 50%;
+}
+
+.skeleton-line-long {
+    width: 70%;
+}
+
+.skeleton-line-full {
+    width: 100%;
+}
+
+/* Wallet Skeleton */
+.wallet-skeleton {
+    background: var(--surface-card);
+    backdrop-filter: blur(var(--blur-lg));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+}
+
+.skeleton-header-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.skeleton-info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-info-card {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skeleton-button {
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Transaction Skeleton Grid */
+.transaction-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .transaction-skeleton-grid {
+        grid-template-columns: 1fr;
+    }
+}
